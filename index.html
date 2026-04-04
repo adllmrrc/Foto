@@ -14,139 +14,263 @@
             --gold: #C6A15B;
             --beige: #F5F5F0;
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Lato', sans-serif;
             color: var(--black);
             line-height: 1.6;
             overflow-x: hidden;
+            background: var(--white);
         }
+
         h1, h2, h3 {
             font-family: 'Playfair Display', serif;
             font-weight: 700;
+            line-height: 1.1;
         }
-        section {
-            min-height: 100vh;
-            padding: 100px 5vw;
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 1000;
+            padding: 0.9rem 5vw;
             display: flex;
-            align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: opacity 0.2s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        section {
+            padding: clamp(80px, 8vw, 120px) 5vw;
             text-align: center;
             position: relative;
         }
+
+        .section-inner {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+        }
+
         #hero {
-background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.7)), url('Imgs/chaumont paysage.jpg');
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.7)), url('Imgs/chaumont paysage.jpg');
             background-size: cover;
             background-position: center;
             color: var(--white);
-            text-align: center;
         }
+
+        #hero .section-inner {
+            max-width: 900px;
+            padding-top: 4rem;
+        }
+
         #hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
+            font-size: clamp(3rem, 8vw, 5.5rem);
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
         }
+
         #hero p {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            margin-bottom: 2rem;
-            opacity: 0.9;
+            font-size: clamp(1rem, 2.4vw, 1.6rem);
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
         }
+
         .btn {
             display: inline-block;
             background: var(--gold);
             color: var(--black);
-            padding: 1rem 3rem;
+            padding: 1rem 2.4rem;
             text-decoration: none;
-            font-family: 'Lato', sans-serif;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
-            transition: transform 0.3s ease;
-            border-radius: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 0.25rem;
+            min-width: 180px;
         }
+
         .btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(198,161,91,0.3);
+            box-shadow: 0 10px 20px rgba(198, 161, 91, 0.3);
         }
-        #positioning, #about, #client-experience {
-            background: var(--white);
-            color: var(--black);
-        }
-        #services {
-            background: var(--beige);
-        }
-        #portfolio {
-            background: var(--black);
-            color: var(--white);
-        }
+
+        #positioning,
+        #about,
+        #client-experience,
         #social-proof {
             background: var(--white);
             color: var(--black);
         }
-        #contact {
-background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.7)), url('Imgs/Botom center.jpg');
-            background-size: cover;
+
+        #services {
+            background: var(--beige);
+            color: var(--black);
+        }
+
+        #portfolio {
+            background: var(--black);
             color: var(--white);
         }
-        .services-grid, .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 4rem;
-            max-width: 1200px;
-            margin: 4rem auto;
+
+        #contact {
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), url('Imgs/Botom center.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
         }
-        .service-item, .portfolio-item {
+
+        section h2 {
+            font-size: clamp(2.6rem, 4vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        section p,
+        section ul,
+        section li {
+            font-size: clamp(1rem, 1.2vw, 1.25rem);
+        }
+
+        .text-block {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .section-list {
+            text-align: left;
+            max-width: 640px;
+            margin: 1rem auto 0;
+            line-height: 1.7;
+        }
+
+        .services-grid,
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+
+        .service-item,
+        .portfolio-item {
             opacity: 0;
             transform: translateY(30px);
             animation: fadeInUp 1s ease forwards;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
+
         .portfolio-item img {
             width: 100%;
-            height: 300px;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
-            border-radius: 0;
+            border-radius: 0.5rem;
             transition: transform 0.5s ease;
+            display: block;
         }
+
         .portfolio-item:hover img {
             transform: scale(1.05);
         }
+
         .testimonial {
             font-style: italic;
-            margin: 2rem 0;
-            font-size: 1.2rem;
+            margin: 1.5rem auto;
+            max-width: 720px;
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+            line-height: 1.7;
         }
+
+        .section-inner > div {
+            width: min(100%, 900px);
+            margin: 0 auto;
+        }
+
         @keyframes fadeInUp {
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 0.9rem 4vw;
+            }
+
+            nav a {
+                margin: 0 0.5rem;
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                gap: 1.8rem;
+            }
         }
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10,10,10,0.9);
-            z-index: 1000;
-            padding: 1rem 5vw;
-        }
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            margin: 0 1rem;
-            font-family: 'Lato', sans-serif;
-            font-weight: 400;
-        }
-        @media (max-width: 768px) {
+
+        @media (max-width: 640px) {
             section {
-                padding: 80px 3vw;
+                padding: clamp(60px, 10vw, 80px) 4vw;
+            }
+
+            #hero h1 {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+            #hero p,
+            section p,
+            section ul,
+            section li {
+                font-size: 1rem;
+            }
+
+            .section-list {
+                padding-inline: 0.5rem;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item img {
+                aspect-ratio: auto;
+                height: auto;
             }
         }
     </style>
@@ -220,8 +344,6 @@ background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.7)), url('Imgs/B
 <div class="portfolio-item"><img src="Imgs/Paysage 4.jpg" alt="Hôtellerie 2"></div>
 
 <div class="portfolio-item"><img src="Imgs/Paysage 5.jpg" alt="Immobilier prestige 4"></div>
-</xai:function_call 
-
 <div class="portfolio-item"><img src="Imgs/Paysage 6.jpg" alt="Hôtellerie 3"></div>
 
             </div>
