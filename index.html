@@ -33,6 +33,23 @@
             background: var(--white);
         }
 
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+
         h1, h2, h3 {
             font-family: 'Playfair Display', serif;
             font-weight: 700;
@@ -45,12 +62,110 @@
             width: 100%;
             background: rgba(10, 10, 10, 0.95);
             z-index: 1000;
-            padding: 0.9rem 5vw;
+            padding: 1rem 5vw;
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.65rem;
+            justify-content: space-between;
+            align-items: center;
         }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 700;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: opacity 0.2s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-menu.active {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.98);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            transform: translateX(0);
+            opacity: 1;
+            padding: 2rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* Burger responsive */
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 80%;
+                height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transform: translateX(100%);
+                opacity: 0;
+                transition: 0.3s ease transform, 0.3s opacity;
+                padding: 2rem;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
 
         nav a {
             color: var(--white);
@@ -197,7 +312,9 @@
             border-radius: 0.5rem;
             transition: transform 0.5s ease;
             display: block;
+            loading: lazy;
         }
+
 
         .portfolio-item:hover img {
             transform: scale(1.05);
@@ -210,6 +327,38 @@
             font-size: clamp(1rem, 1.2vw, 1.2rem);
             line-height: 1.7;
         }
+
+        /* Responsive utility classes */
+        .heading-xl {
+            font-size: clamp(2.6rem, 4vw, 3.5rem);
+        }
+
+        .heading-lg {
+            font-size: clamp(2.5rem, 5vw, 3rem);
+        }
+
+        .text-lg {
+            font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+        }
+
+        .text-md {
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+        }
+
+        .container-wide {
+            max-width: clamp(600px, 70vw, 800px);
+            margin: 0 auto;
+        }
+
+        .container-narrow {
+            max-width: clamp(500px, 60vw, 700px);
+            margin: 0 auto;
+        }
+
+        .text-black {
+            color: var(--black);
+        }
+
 
         .section-inner > div {
             width: min(100%, 900px);
@@ -272,44 +421,94 @@
                 aspect-ratio: auto;
                 height: auto;
             }
+
+            /* Very small screens nav stack */
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.7rem 3vw;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Tablet adjustments */
+        @media (max-width: 768px) and (min-width: 641px) {
+            nav a {
+                font-size: 1rem;
+                margin: 0 0.4rem;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                gap: 2rem;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+
+        /* Large screens optimization */
+        @media (min-width: 1200px) {
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 3rem;
+            }
+
+            section {
+                padding-left: 10vw;
+                padding-right: 10vw;
+            }
         }
     </style>
+
 </head>
 <body>
     <nav>
-        <a href="#hero">M-ARTY FOTO</a>
-        <a href="#services">Prestations</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#about">À propos</a>
-        <a href="#contact">Contact</a>
+        <a href="#hero" class="logo">M-ARTY FOTO</a>
+        <div class="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#services">Prestations</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
+
 
     <section id="hero">
         <div>
             <h1>M-ARTY FOTO</h1>
             <p>Photographie Immobilière &amp; Visuelle Haut de Gamme</p>
-            <p style="font-size: 1.2rem; margin-bottom: 2rem;">📍 France • Projets sélectionnés</p>
-            <p style="font-size: 1.5rem; margin-bottom: 3rem; opacity: 0.9;">Sublimer les espaces. Créer l’émotion. Valoriser l’exception.</p>
+            <p class="text-md" style="margin-bottom: 2rem;">📍 France • Projets sélectionnés</p>
+            <p class="text-lg" style="margin-bottom: 3rem; opacity: 0.9;">Sublimer les espaces. Créer l’émotion. Valoriser l’exception.</p>
             <a href="#contact" class="btn">Demander un projet</a>
         </div>
     </section>
 
+
     <section id="positioning">
-        <div style="max-width: 800px;">
-            <h2 style="font-size: 3.5rem; margin-bottom: 2rem;">Une approche haut de gamme</h2>
-            <p style="font-size: 1.3rem; margin-bottom: 2rem;">Je ne réalise pas simplement des photos.<br>Je crée des visuels pensés pour :</p>
-            <ul style="text-align: left; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+        <div class="container-wide">
+            <h2 class="heading-xl" style="margin-bottom: 2rem;">Une approche haut de gamme</h2>
+            <p class="text-lg" style="margin-bottom: 2rem;">Je ne réalise pas simplement des photos.<br>Je crée des visuels pensés pour :</p>
+            <ul class="text-md container-narrow" style="text-align: left; margin: 0 auto;">
                 <li>Valoriser des biens d’exception</li>
                 <li>Attirer une clientèle exigeante</li>
                 <li>Renforcer une image de marque premium</li>
             </ul>
-            <p style="font-size: 1.2rem; margin-top: 2rem; font-style: italic;">👉 Chaque détail compte : lumière, composition, ambiance.</p>
+            <p class="text-md" style="margin-top: 2rem; font-style: italic;">👉 Chaque détail compte : lumière, composition, ambiance.</p>
         </div>
     </section>
 
+
     <section id="services">
         <div>
-            <h2 style="font-size: 3.5rem; color: var(--black); margin-bottom: 4rem;">Prestations Signature</h2>
+            <h2 class="heading-xl text-black" style="margin-bottom: 4rem;">Prestations Signature</h2>
             <div class="services-grid">
                 <div class="service-item">
                     <h3 style="font-size: 2rem; margin-bottom: 1rem;">Photographie Immobilière Premium</h3>
@@ -327,10 +526,12 @@
         </div>
     </section>
 
+
     <section id="portfolio">
         <div>
-            <h2 style="font-size: 3.5rem; margin-bottom: 4rem;">Sélection de projets</h2>
+            <h2 class="heading-xl" style="margin-bottom: 4rem;">Sélection de projets</h2>
             <div class="portfolio-grid">
+
 <div class="portfolio-item"><img src="Imgs/Paysage 1.jpg" alt="Immobilier prestige 1"></div>
 
 <div class="portfolio-item"><img src="Imgs/Paysage 2.jpg" alt="Immobilier prestige 2"></div>
@@ -351,36 +552,39 @@
     </section>
 
     <section id="about">
-        <div style="max-width: 700px;">
-            <h2 style="font-size: 3rem; margin-bottom: 2rem;">Une vision</h2>
-            <p style="font-size: 1.3rem;">Photographe spécialisé dans la valorisation d’espaces, je travaille avec une approche minimaliste et exigeante.</p>
-            <p style="font-size: 1.3rem; margin-top: 2rem;">Chaque projet est traité avec précision, afin de créer des images qui traduisent l’atmosphère et le standing du lieu.</p>
-            <p style="font-size: 1.3rem; margin-top: 2rem; font-style: italic;">👉 Mon objectif : produire des visuels qui se distinguent immédiatement.</p>
+        <div class="container-narrow">
+            <h2 class="heading-lg" style="margin-bottom: 2rem;">Une vision</h2>
+            <p class="text-lg">Photographe spécialisé dans la valorisation d’espaces, je travaille avec une approche minimaliste et exigeante.</p>
+            <p class="text-lg" style="margin-top: 2rem;">Chaque projet est traité avec précision, afin de créer des images qui traduisent l’atmosphère et le standing du lieu.</p>
+            <p class="text-lg" style="margin-top: 2rem; font-style: italic;">👉 Mon objectif : produire des visuels qui se distinguent immédiatement.</p>
         </div>
     </section>
 
+
     <section id="client-experience">
-        <div style="max-width: 800px;">
-            <h2 style="font-size: 3.5rem; margin-bottom: 3rem;">Une collaboration fluide et sur mesure</h2>
-            <ul style="text-align: left; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+        <div class="container-wide">
+            <h2 class="heading-xl" style="margin-bottom: 3rem;">Une collaboration fluide et sur mesure</h2>
+            <ul class="text-md container-narrow" style="text-align: left; margin: 0 auto;">
                 <li>Échange personnalisé en amont</li>
                 <li>Préparation du lieu (conseils)</li>
                 <li>Shooting maîtrisé et discret</li>
                 <li>Post-production haut de gamme</li>
                 <li>Livraison rapide et soignée</li>
             </ul>
-            <p style="font-size: 1.2rem; margin-top: 2rem; font-style: italic;">👉 Vous bénéficiez d’un accompagnement complet, du brief à la livraison.</p>
+            <p class="text-md" style="margin-top: 2rem; font-style: italic;">👉 Vous bénéficiez d’un accompagnement complet, du brief à la livraison.</p>
         </div>
     </section>
 
+
     <section id="social-proof">
-        <div style="max-width: 800px;">
-            <h2 style="font-size: 3.5rem; margin-bottom: 4rem;">Collaborations</h2>
-            <p style="font-size: 1.3rem; margin-bottom: 2rem;">Agences immobilières premium • Marques &amp; commerces • Projets privés</p>
+        <div class="container-wide">
+            <h2 class="heading-xl" style="margin-bottom: 4rem;">Collaborations</h2>
+            <p class="text-lg" style="margin-bottom: 2rem;">Agences immobilières premium • Marques &amp; commerces • Projets privés</p>
             <div class="testimonial">“Un rendu exceptionnel, parfaitement aligné avec notre image.”</div>
             <div class="testimonial">“Des visuels qui subliment nos biens d’exception.”</div>
         </div>
     </section>
+
 
     <section id="contact">
         <div>
@@ -393,14 +597,43 @@
     </section>
 
     <script>
-        // Smooth scroll for nav links
-        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        const burger = document.querySelector('.burger');
+        const navMenu = document.querySelector('.nav-menu');
+        const nav = document.querySelector('nav');
+
+        // Burger toggle
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            document.body.classList.toggle('no-scroll');
+        });
+
+        // Close on link click
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('nav a[href^=\"#\"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 document.querySelector(this.getAttribute('href')).scrollIntoView({
                     behavior: 'smooth'
                 });
             });
+        });
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target)) {
+                burger.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            }
         });
     </script>
 </body>
